@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-03 02:43 UTC",
+ "updated": "2026-12-03 04:37 UTC",
  "categories": [
   {
    "key": "fridge",
    "title": "یخچال و فریزر",
    "group": 1,
-   "count": 339,
+   "count": 348,
    "listed": 1000,
-   "checked": 863,
-   "updated": "2026-12-03 02:43 UTC"
+   "checked": 893,
+   "updated": "2026-12-03 04:37 UTC"
   },
   {
    "key": "washer",
@@ -23,10 +23,10 @@
    "key": "dishwasher",
    "title": "ماشین ظرفشویی",
    "group": 1,
-   "count": 160,
+   "count": 161,
    "listed": 300,
-   "checked": 298,
-   "updated": "2026-12-03 02:42 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 04:34 UTC"
   },
   {
    "key": "oven",
@@ -41,10 +41,10 @@
    "key": "boiler",
    "title": "پکیج گرمایشی",
    "group": 1,
-   "count": 69,
+   "count": 70,
    "listed": 300,
-   "checked": 298,
-   "updated": "2026-12-03 02:42 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 04:34 UTC"
   },
   {
    "key": "water-heater",
@@ -52,8 +52,8 @@
    "group": 1,
    "count": 91,
    "listed": 600,
-   "checked": 572,
-   "updated": "2026-12-03 02:42 UTC"
+   "checked": 600,
+   "updated": "2026-12-03 04:37 UTC"
   },
   {
    "key": "radiator",
@@ -70,8 +70,8 @@
    "group": 2,
    "count": 68,
    "listed": 300,
-   "checked": 297,
-   "updated": "2026-12-03 02:42 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 04:34 UTC"
   },
   {
    "key": "drawer",
@@ -167,10 +167,10 @@
    "key": "printer",
    "title": "پرینتر",
    "group": 3,
-   "count": 314,
+   "count": 315,
    "listed": 590,
-   "checked": 575,
-   "updated": "2026-12-03 02:42 UTC"
+   "checked": 590,
+   "updated": "2026-12-03 04:35 UTC"
   },
   {
    "key": "pc-case",
@@ -194,10 +194,10 @@
    "key": "soundbar",
    "title": "ساندبار",
    "group": 3,
-   "count": 51,
+   "count": 53,
    "listed": 300,
-   "checked": 285,
-   "updated": "2026-12-03 02:42 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 04:35 UTC"
   },
   {
    "key": "safe",
