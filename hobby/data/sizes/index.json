@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-03 01:06 UTC",
+ "updated": "2026-12-03 02:43 UTC",
  "categories": [
   {
    "key": "fridge",
    "title": "یخچال و فریزر",
    "group": 1,
-   "count": 325,
+   "count": 339,
    "listed": 1000,
-   "checked": 831,
-   "updated": "2026-12-03 01:02 UTC"
+   "checked": 863,
+   "updated": "2026-12-03 02:43 UTC"
   },
   {
    "key": "washer",
@@ -16,17 +16,17 @@
    "group": 1,
    "count": 201,
    "listed": 300,
-   "checked": 299,
-   "updated": "2026-12-03 01:02 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:39 UTC"
   },
   {
    "key": "dishwasher",
    "title": "ماشین ظرفشویی",
    "group": 1,
-   "count": 150,
+   "count": 160,
    "listed": 300,
-   "checked": 264,
-   "updated": "2026-12-03 01:06 UTC"
+   "checked": 298,
+   "updated": "2026-12-03 02:42 UTC"
   },
   {
    "key": "oven",
@@ -41,10 +41,10 @@
    "key": "boiler",
    "title": "پکیج گرمایشی",
    "group": 1,
-   "count": 65,
+   "count": 69,
    "listed": 300,
-   "checked": 270,
-   "updated": "2026-12-03 01:02 UTC"
+   "checked": 298,
+   "updated": "2026-12-03 02:42 UTC"
   },
   {
    "key": "water-heater",
@@ -52,62 +52,62 @@
    "group": 1,
    "count": 91,
    "listed": 600,
-   "checked": 542,
-   "updated": "2026-12-03 01:03 UTC"
+   "checked": 572,
+   "updated": "2026-12-03 02:42 UTC"
   },
   {
    "key": "radiator",
    "title": "رادیاتور",
    "group": 1,
-   "count": 67,
+   "count": 70,
    "listed": 300,
-   "checked": 287,
-   "updated": "2026-12-03 01:02 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:41 UTC"
   },
   {
    "key": "wardrobe",
    "title": "کمد و بوفه",
    "group": 2,
-   "count": 63,
+   "count": 68,
    "listed": 300,
-   "checked": 260,
-   "updated": "2026-12-03 01:02 UTC"
+   "checked": 297,
+   "updated": "2026-12-03 02:42 UTC"
   },
   {
    "key": "drawer",
    "title": "دراور",
    "group": 2,
-   "count": 156,
+   "count": 167,
    "listed": 300,
-   "checked": 280,
-   "updated": "2026-12-03 01:03 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:41 UTC"
   },
   {
    "key": "shoe-cabinet",
    "title": "جاکفشی",
    "group": 2,
-   "count": 112,
+   "count": 121,
    "listed": 300,
-   "checked": 279,
-   "updated": "2026-12-03 01:03 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:41 UTC"
   },
   {
    "key": "bookcase",
    "title": "کتابخانه",
    "group": 2,
-   "count": 128,
+   "count": 136,
    "listed": 300,
-   "checked": 270,
-   "updated": "2026-12-03 01:03 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:42 UTC"
   },
   {
    "key": "tv-stand",
    "title": "میز تلویزیون",
    "group": 2,
-   "count": 91,
+   "count": 104,
    "listed": 300,
-   "checked": 280,
-   "updated": "2026-12-03 01:02 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:41 UTC"
   },
   {
    "key": "tv",
@@ -131,46 +131,46 @@
    "key": "gas-heater",
    "title": "بخاری گازی",
    "group": 2,
-   "count": 78,
+   "count": 80,
    "listed": 300,
-   "checked": 283,
-   "updated": "2026-12-03 01:03 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:41 UTC"
   },
   {
    "key": "aquarium",
    "title": "آکواریوم",
    "group": 2,
-   "count": 72,
+   "count": 76,
    "listed": 300,
-   "checked": 276,
-   "updated": "2026-12-03 01:02 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:41 UTC"
   },
   {
    "key": "microwave",
    "title": "مایکروویو",
    "group": 3,
-   "count": 101,
+   "count": 106,
    "listed": 300,
-   "checked": 275,
-   "updated": "2026-12-03 01:03 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:42 UTC"
   },
   {
    "key": "monitor",
    "title": "مانیتور",
    "group": 3,
-   "count": 182,
+   "count": 183,
    "listed": 300,
-   "checked": 299,
-   "updated": "2026-12-03 01:03 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:39 UTC"
   },
   {
    "key": "printer",
    "title": "پرینتر",
    "group": 3,
-   "count": 304,
+   "count": 314,
    "listed": 590,
-   "checked": 539,
-   "updated": "2026-12-03 01:02 UTC"
+   "checked": 575,
+   "updated": "2026-12-03 02:42 UTC"
   },
   {
    "key": "pc-case",
@@ -187,35 +187,35 @@
    "group": 3,
    "count": 179,
    "listed": 300,
-   "checked": 291,
-   "updated": "2026-12-03 01:02 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:40 UTC"
   },
   {
    "key": "soundbar",
    "title": "ساندبار",
    "group": 3,
-   "count": 49,
+   "count": 51,
    "listed": 300,
-   "checked": 257,
-   "updated": "2026-12-03 01:02 UTC"
+   "checked": 285,
+   "updated": "2026-12-03 02:42 UTC"
   },
   {
    "key": "safe",
    "title": "گاوصندوق",
    "group": 3,
-   "count": 160,
+   "count": 162,
    "listed": 300,
-   "checked": 293,
-   "updated": "2026-12-03 01:02 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:40 UTC"
   },
   {
    "key": "car-battery",
    "title": "باتری خودرو",
    "group": 3,
-   "count": 87,
+   "count": 88,
    "listed": 300,
-   "checked": 294,
-   "updated": "2026-12-03 01:06 UTC"
+   "checked": 300,
+   "updated": "2026-12-03 02:40 UTC"
   }
  ]
 }
