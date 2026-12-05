@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 00:47 UTC",
+ "updated": "2026-12-05 02:29 UTC",
  "categories": [
   {
    "key": "fridge",
@@ -8,7 +8,7 @@
    "count": 383,
    "listed": 1000,
    "checked": 1000,
-   "updated": "2026-12-05 00:47 UTC"
+   "updated": "2026-12-05 02:28 UTC"
   },
   {
    "key": "washer",
@@ -167,10 +167,10 @@
    "key": "printer",
    "title": "پرینتر",
    "group": 3,
-   "count": 315,
+   "count": 316,
    "listed": 590,
    "checked": 590,
-   "updated": "2026-12-05 00:46 UTC"
+   "updated": "2026-12-05 02:29 UTC"
   },
   {
    "key": "pc-case",
