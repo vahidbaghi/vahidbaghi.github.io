@@ -5,6 +5,16 @@
    On a notebook page (lab.js) it is the last cell; on any other page it is a
    small floating button that opens a panel (inside a shadow root, so the
    page's own CSS and the panel's never touch). */
+/* visit counting (assets/stats.js); lab.js adds it too, so only once */
+(function () {
+  if (window.__vbStatsTag) return;
+  window.__vbStatsTag = 1;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = '/assets/stats.js?v=1';
+  (document.head || document.documentElement).appendChild(s);
+})();
+
 (function () {
   if (window.__vbComment) return;
   window.__vbComment = 1;

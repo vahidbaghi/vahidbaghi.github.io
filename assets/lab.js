@@ -1,5 +1,16 @@
 /* vahidbaghi.ir — shared notebook chrome: activity bar, file browser (which is
    the site navigation), tab bar, toolbar, kernel indicator, cell execution. */
+
+/* visit counting (assets/stats.js); comment.js adds it too, so only once */
+(function () {
+  if (window.__vbStatsTag) return;
+  window.__vbStatsTag = 1;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = '/assets/stats.js?v=1';
+  (document.head || document.documentElement).appendChild(s);
+})();
+
 var Lab = (function () {
   var FA = '۰۱۲۳۴۵۶۷۸۹';
   function fa(n) { return String(n).replace(/\d/g, function (d) { return FA[+d] }) }
@@ -193,7 +204,7 @@ var Lab = (function () {
     /* every post ends in a comment box (assets/comment.js) */
     if (act === 'post') {
       var cs = document.createElement('script');
-      cs.src = '/assets/comment.js?v=1';
+      cs.src = '/assets/comment.js?v=2';
       document.body.appendChild(cs);
     }
 
