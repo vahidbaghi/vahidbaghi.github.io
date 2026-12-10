@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-10 02:39 UTC",
+ "updated": "2026-12-10 04:36 UTC",
  "categories": [
   {
    "key": "fridge",
    "title": "یخچال و فریزر",
    "group": 1,
-   "count": 368,
+   "count": 372,
    "listed": 1000,
-   "checked": 928,
-   "updated": "2026-12-10 02:38 UTC"
+   "checked": 957,
+   "updated": "2026-12-10 04:36 UTC"
   },
   {
    "key": "washer",
@@ -52,8 +52,8 @@
    "group": 1,
    "count": 103,
    "listed": 600,
-   "checked": 590,
-   "updated": "2026-12-10 02:39 UTC"
+   "checked": 600,
+   "updated": "2026-12-10 04:34 UTC"
   },
   {
    "key": "radiator",
