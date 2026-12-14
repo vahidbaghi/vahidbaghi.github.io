@@ -20,6 +20,9 @@ SKIP_PREFIXES = (".github/", "tools/", "assets/", "images/")
 # directory index pages that every link on the site names as index.html: list them the same way, so Google does
 # not see the sitemap URL and the linked URL as two copies
 INDEX_AS_FILE = {"hobby/iran_schools/index.html"}
+# pages that are not files in this repo: served by a Cloudflare Worker route on the same domain
+# (/hobby/digikala-price-history/ = worker digikala-product-price, source C:\Projects\digikala-tracker)
+EXTRA = ["/hobby/digikala-price-history/"]
 META = re.compile(r"<meta\b[^>]*>", re.I)
 
 
@@ -59,6 +62,7 @@ def pages():
         else:
             url = "/" + rel
         out.append(url)
+    out += [u for u in EXTRA if u not in out]
     out.sort(key=lambda u: (u != "/", sort_key(u)))
     return out
 
