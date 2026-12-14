@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 02:39 UTC",
+ "updated": "2026-12-14 04:34 UTC",
  "categories": [
   {
    "key": "fridge",
@@ -122,10 +122,10 @@
    "key": "ac",
    "title": "کولر گازی (یونیت داخلی)",
    "group": 2,
-   "count": 103,
+   "count": 105,
    "listed": 300,
    "checked": 300,
-   "updated": "2026-12-14 02:39 UTC"
+   "updated": "2026-12-14 04:34 UTC"
   },
   {
    "key": "gas-heater",
