@@ -1,20 +1,34 @@
-"""Build /sitemap.xml for vahidbaghi.ir from the HTML pages in this repo.
+"""Build /sitemap.xml for vahidbaghi.ir from the HTML pages tracked in git.
 
-Run from the repo root after adding or removing a page:  python tools/build_sitemap.py
+Run from anywhere after adding or removing a page:  python tools/build_sitemap.py
+(tools/new_posts.py and tools/convert_posts.py run it at the end on their own.)
 
-Left out: pages with <meta name="robots" content="noindex">, the attachment pages under blog/posts/files/
-(opened from inside a post), and the old root copy of compare-boxes.html (the linked one is /hobby/compare-boxes.html).
+Left out: pages with a robots noindex meta (404.html, hobby/sizes.html, the iframe pages under blog/posts/files/),
+and the old root copy of compare-boxes.html (its canonical is /hobby/compare-boxes.html).
+Pages come from git (tracked + untracked, minus .gitignore), so ignored scratch files never reach the sitemap.
 No <lastmod>: most pages were last touched by site-wide edits (nav, stats tag), so a git date would mislead Google.
 """
 import os
 import re
+import subprocess
 from urllib.parse import quote
 
 SITE = "https://vahidbaghi.ir"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP = {"404.html", "compare-boxes.html"}
-SKIP_DIRS = {".git", ".github", "tools", "assets", "images", "files"}
-NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', re.I)
+SKIP = {"compare-boxes.html"}
+SKIP_PREFIXES = (".github/", "tools/", "assets/", "images/")
+# directory index pages that every link on the site names as index.html: list them the same way, so Google does
+# not see the sitemap URL and the linked URL as two copies
+INDEX_AS_FILE = {"hobby/iran_schools/index.html"}
+META = re.compile(r"<meta\b[^>]*>", re.I)
+
+
+def noindex(html):
+    for tag in META.findall(html):
+        low = tag.lower()
+        if re.search(r"name\s*=\s*['\"]?robots", low) and "noindex" in low:
+            return True
+    return False
 
 
 def sort_key(path):
@@ -22,26 +36,29 @@ def sort_key(path):
     return [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", path)]
 
 
+def tracked_html():
+    # tracked files plus new ones not yet added (a post new_posts.py just wrote), minus anything .gitignore'd
+    out = subprocess.run(["git", "-C", ROOT, "ls-files", "-z", "--cached", "--others", "--exclude-standard",
+                          "--", "*.html"], check=True, capture_output=True).stdout
+    paths = sorted(set(p for p in out.decode("utf-8").split("\0") if p))
+    return [p for p in paths if os.path.isfile(os.path.join(ROOT, p))]
+
+
 def pages():
     out = []
-    for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
-        for name in filenames:
-            if not name.endswith(".html"):
+    for rel in tracked_html():
+        if rel in SKIP or rel.startswith(SKIP_PREFIXES):
+            continue
+        with open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace") as f:
+            if noindex(f.read()):
                 continue
-            rel = os.path.relpath(os.path.join(dirpath, name), ROOT).replace(os.sep, "/")
-            if rel in SKIP:
-                continue
-            with open(os.path.join(dirpath, name), encoding="utf-8", errors="replace") as f:
-                if NOINDEX.search(f.read()):
-                    continue
-            if rel == "index.html":
-                url = "/"
-            elif rel.endswith("/index.html"):
-                url = "/" + rel[: -len("index.html")]
-            else:
-                url = "/" + rel
-            out.append(url)
+        if rel == "index.html":
+            url = "/"
+        elif rel.endswith("/index.html") and rel not in INDEX_AS_FILE:
+            url = "/" + rel[: -len("index.html")]
+        else:
+            url = "/" + rel
+        out.append(url)
     out.sort(key=lambda u: (u != "/", sort_key(u)))
     return out
 
