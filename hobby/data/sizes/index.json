@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-17 02:30 UTC",
+ "updated": "2026-12-17 04:30 UTC",
  "categories": [
   {
    "key": "fridge",
    "title": "یخچال و فریزر",
    "group": 1,
-   "count": 389,
+   "count": 398,
    "listed": 1000,
-   "checked": 938,
-   "updated": "2026-12-17 02:30 UTC"
+   "checked": 965,
+   "updated": "2026-12-17 04:29 UTC"
   },
   {
    "key": "washer",
@@ -50,19 +50,19 @@
    "key": "water-heater",
    "title": "آبگرمکن",
    "group": 1,
-   "count": 110,
+   "count": 113,
    "listed": 600,
-   "checked": 595,
-   "updated": "2026-12-17 02:30 UTC"
+   "checked": 600,
+   "updated": "2026-12-17 04:27 UTC"
   },
   {
    "key": "radiator",
    "title": "رادیاتور",
    "group": 1,
-   "count": 78,
+   "count": 79,
    "listed": 300,
-   "checked": 298,
-   "updated": "2026-12-17 02:30 UTC"
+   "checked": 300,
+   "updated": "2026-12-17 04:26 UTC"
   },
   {
    "key": "wardrobe",
@@ -167,10 +167,10 @@
    "key": "printer",
    "title": "پرینتر",
    "group": 3,
-   "count": 272,
+   "count": 277,
    "listed": 600,
-   "checked": 539,
-   "updated": "2026-12-17 02:30 UTC"
+   "checked": 577,
+   "updated": "2026-12-17 04:30 UTC"
   },
   {
    "key": "pc-case",
