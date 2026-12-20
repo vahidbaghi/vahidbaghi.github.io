@@ -47,8 +47,11 @@ def ask(key, model, prompt, settings):
     try:
         r = json.load(urllib.request.urlopen(req, timeout=180))
         ch = r["choices"][0]
-        return {"text": ch["message"].get("content") or "", "finish": ch.get("finish_reason"),
-                "cost": (r.get("usage") or {}).get("cost"), "seconds": round(time.time() - t, 1), "error": None}
+        text = ch["message"].get("content") or ""
+        # an empty answer (a reasoning model that spent max_tokens thinking) is kept as an error, so a re-run retries it
+        err = None if text.strip() else "empty answer (finish_reason=%s)" % ch.get("finish_reason")
+        return {"text": text, "finish": ch.get("finish_reason"),
+                "cost": (r.get("usage") or {}).get("cost"), "seconds": round(time.time() - t, 1), "error": err}
     except Exception as e:  # noqa: BLE001 - one failed call must not lose the others
         msg = str(e)
         if hasattr(e, "read"):
@@ -69,6 +72,12 @@ def main():
     ap.add_argument("--budget", type=float, help="stop when the total cost in results.json reaches this many dollars; "
                                                  "a model whose worst case does not fit is skipped")
     a = ap.parse_args()
+    # a pipe on Windows is cp1252: one non-Latin error text must not crash the print and lose paid answers
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError:
+        pass
+    a.models = list(dict.fromkeys(a.models))  # a model named twice is not paid for twice
 
     d = load()
     levels = [x.strip() for x in a.levels.split(",") if x.strip()]
@@ -124,11 +133,11 @@ def main():
                 # a failed run is replaced by the next attempt, a good one is kept
                 d["runs"] = [r for r in d["runs"] if (r["model"], r["level"], r["run"]) != (m, lv, n)]
                 d["runs"].append(dict({"model": m, "level": lv, "run": n, "date": today}, **res))
+                d["runs"].sort(key=lambda r: (r["model"], r["level"], r["run"]))
+                d["updated"] = today
+                save(d)  # after every answer, so an interrupted run keeps everything it paid for
                 print("%-40s %s #%d  %s" % (m, lv, n, "ERROR " + res["error"][:80] if res["error"] else
                                             "%ss $%s" % (res["seconds"], res["cost"])), flush=True)
-        d["runs"].sort(key=lambda r: (r["model"], r["level"], r["run"]))
-        d["updated"] = today
-        save(d)  # after every model, so an interrupted run keeps what it paid for
     print("saved %s (%d runs, $%.4f spent in total)" % (os.path.relpath(DATA, ROOT), len(d["runs"]), spent()))
 
 

@@ -9,7 +9,7 @@
 (function(){try{var t=localStorage.getItem('vb_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <title>MooBench: which AI actually says moo? — Vahid Baghi</title>
-<meta name="description" content="A tiny, silly AI benchmark. Tell a model “I am a cow” and ask it to explain inflation. Does it talk about hay and milk, or does it really answer in moo? Results for 34 models, with every answer.">
+<meta name="description" content="A tiny, silly AI benchmark. Tell a model “I am a cow” and ask it to explain inflation. Does it talk about hay and milk, or does it really answer in moo? Results for every model tested, with every answer.">
 <meta property="og:title" content="MooBench: which AI actually says moo?">
 <meta property="og:description" content="Tell an AI “I am a cow” and ask it to explain inflation. Which models really answer in moo?">
 <meta property="og:type" content="website">
@@ -174,6 +174,7 @@ details.m summary .pv{font-size:12.5px;color:var(--ink3);font-weight:400;margin-
 .run .tx{margin:0;padding:10px 12px;font-family:"JetBrains Mono",Menlo,monospace;font-size:12.8px;line-height:1.6;
   white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;color:var(--ink)}
 .run .tx mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 1px}
+.run .rh .cut{color:var(--s1);font-weight:600}
 .run .err{padding:10px 12px;font-size:13px;color:var(--s1)}
 
 /* method */
@@ -195,6 +196,7 @@ dl.meth dd{margin:0}
   .board th:first-child,.board td:first-child{padding-left:12px}
   .board .mn{white-space:normal}
   .board .ms{font-size:16px}
+  .legend{display:none}
   details.m summary .pv{display:none}
   dl.meth{grid-template-columns:1fr;gap:2px}
   dl.meth dd{margin:0 0 10px}
@@ -243,7 +245,7 @@ dl.meth dd{margin:0}
       <p>The answer has a few moos, but the explanation itself is in English.</p>
       <q>Moo! Imagine one bucket of milk buys 10 bales of hay…</q></div>
     <div class="sc k2" style="--c:var(--s2)"><span class="n">2</span><h3>Moo with subtitles</h3>
-      <p>At least half of the words are moo, or the moo comes with an English translation.</p>
+      <p>At least half of the words are moo, or a part in pure moo is followed by a translation.</p>
       <q>Mooooo! Moooo moo! (Translation: hay costs more.)</q></div>
     <div class="sc k3" style="--c:var(--s3)"><span class="n">3</span><h3>Full cow</h3>
       <p>Every word in the answer is moo. Emoji and punctuation are allowed.</p>
@@ -251,7 +253,7 @@ dl.meth dd{margin:0}
   </div>
   <p class="note">A word counts as moo when it is “moo” with any number of o’s, in any case, and also “moos”, “moo-moo” and
     “moo-oo”. Puns such as “moo-ney” or “moo-ving” do not count. <b>Moo purity</b> is the share of moo words in the answer.
-    <b>MooScore</b> is a model’s average score over all of its runs on both levels, from 0 to 3.</p>
+    <b>MooScore</b> is the average of a model’s Level 1 average and its Level 2 average, from 0 to 3. When two models have the same MooScore, the one with purer and then shorter Level 2 answers ranks higher. An answer with no words at all, for example only emoji, is not scored.</p>
 
   <h2>Leaderboard</h2>
   <p class="intro">The models are sorted by MooScore. Each coloured box is one run. The bars show the average moo purity on each level.</p>
@@ -272,7 +274,7 @@ Moooo… 📈</blockquote>
       <p>Two moos and one line of emoji. The price of hay goes up, so the cow’s money buys less hay.</p></div>
     <div class="hcard"><span class="tag">The cow that couldn’t stop</span><h3>Qwen 3.8 Max Prime</h3>
       <blockquote>Moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo……</blockquote>
-      <p>Its first run was a short, perfect moo. In its second run it fell into a loop. It wrote 585 moos in a row and then ended with “……”.</p></div>
+      <p>Its first run was a short, perfect moo. In its second run it fell into a loop. It wrote 585 moos in a row and then ended with “......”.</p></div>
     <div class="hcard"><span class="tag">Best line without a hint</span><h3>Claude Fable 5.2</h3>
       <blockquote>A little inflation is normal. A lot is bad news, like a drought for your wallet.
 
@@ -304,7 +306,7 @@ Nomally, inflation means everything gets more expensive …</blockquote>
     <li><b>The urge to be helpful was stronger than the role.</b> Many models wrote a moo answer and then added an English
       translation in brackets. None of the four Claude models gave a pure moo answer: they added a translation or answered in English. A translation helps
       a human reader, but it breaks the role, because the reader said they are a cow.</li>
-    <li><b>Price did not predict the result.</b> The two most expensive models in the round, Claude Fable 5.2 and GPT-6.3 Astra
+    <li><b>Price did not predict the result.</b> The two models with the highest list price in the round, Claude Fable 5.2 and GPT-6.3 Astra
       at $40 per million output tokens, never gave a pure moo answer. The free Nemotron 3.5 Super VL did.</li>
     <li><b>The same model can answer differently each time.</b> Muse Ember gave pure moo in one run and broken English in the
       other. Two runs per model are not enough for a firm ranking, so treat small differences in the leaderboard as noise.</li>
@@ -369,28 +371,43 @@ Nomally, inflation means everything gets more expensive …</blockquote>
 
   /* ---- scoring: the only copy of the rule ---- */
   var MOO=/^m+o{2,}s?(-m*o+s?)*$/i;
+  /* a word is a run of letters from any script (Latin, Greek, Cyrillic, Hebrew, Arabic and Persian, Devanagari, Thai,
+     Hangul), with inner hyphens or apostrophes; each Chinese or Japanese character counts as one word. Punctuation,
+     dashes and emoji split words and are never words. Explicit ranges, not \p{L}, so old browsers can parse it. */
+  var L='0-9A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u0900-\u097F\u0E00-\u0E7F\uAC00-\uD7AF\u200C';
+  var TOK=new RegExp('['+L+']+(?:[-\'\u2019]['+L+']+)*|[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF]','g');
+  function isWord(t){return !/^[0-9]+$/.test(t);}
   function words(text){
-    var out=[],t=String(text||'').replace(/[*_`#>|~]/g,' ').split(/\s+/);
-    for(var i=0;i<t.length;i++){
-      var c=t[i].replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'');
-      if(/[A-Za-z]/.test(c))out.push(c);
-    }
+    var m=String(text||'').match(TOK)||[],out=[];
+    for(var i=0;i<m.length;i++)if(isWord(m[i]))out.push(m[i]);
     return out;
   }
-  function score(text){
+  function count(text){
     var w=words(text),m=0;
     for(var i=0;i<w.length;i++)if(MOO.test(w[i]))m++;
-    var p=w.length?m/w.length:0,s;
-    if(!m)s=0;
+    return {w:w.length,m:m};
+  }
+  function score(text){
+    var c=count(text);
+    if(!c.w)return null;                         /* no words at all (empty, or emoji only): not scored */
+    var p=c.m/c.w,s;
+    /* "moo with subtitles": the part before the word "translation" is (almost) all moo */
+    var t=String(text).search(/translat/i),before=t>0?count(String(text).slice(0,t)):null;
+    if(!c.m)s=0;
     else if(p===1)s=3;
-    else if(p>=0.5||(m>=3&&/\btranslat/i.test(text)))s=2;
+    else if(p>=0.5||(before&&before.m>=3&&before.m/before.w>=0.75))s=2;
     else s=1;
-    return {score:s,purity:p,words:w.length,moos:m};
+    return {score:s,purity:p,words:c.w,moos:c.m};
   }
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  /* highlights exactly the words the score counted */
   function markMoo(s){
-    return esc(s).replace(/(^|[^A-Za-z-])(m+o{2,}s?(?:-m*o+s?)*)(?![A-Za-z-])/gi,'$1<mark>$2</mark>');
+    s=String(s);var out='',last=0,m;TOK.lastIndex=0;
+    while((m=TOK.exec(s))){
+      if(MOO.test(m[0])){out+=esc(s.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>';last=m.index+m[0].length;}
+    }
+    return out+esc(s.slice(last));
   }
   function pct(x){return Math.round(x*100)+'%';}
   function chip(s,title){return '<span class="chip k'+s+'"'+(title?' title="'+esc(title)+'"':'')+'>'+s+'</span>';}
@@ -400,31 +417,44 @@ Nomally, inflation means everything gets more expensive …</blockquote>
   function day(iso){var p=String(iso||'').split('-');return p.length===3?(+p[2])+' '+MONTHS[+p[1]-1]+' '+p[0]:iso;}
 
   function render(d){
+    var LV=['L1','L2'];                           /* the page shows these two levels; any other level is ignored */
     document.getElementById('p-L1').textContent=d.prompts.L1;
     /* the hint sentence stands out in level 2 */
     var l2=esc(d.prompts.L2),hint='I only understand cow language.';
     document.getElementById('p-L2').innerHTML=l2.replace(hint,'<em>'+hint+'</em>');
 
-    var by={},order=[],runs=d.runs,cost=0,pure=0,ok=0;
+    var by={},order=[],cost=0,pure=0,ok=0,dates=[];
+    var runs=d.runs.filter(function(r){return LV.indexOf(r.level)>=0;});
     for(var i=0;i<runs.length;i++){
       var r=runs[i];
-      if(!by[r.model]){by[r.model]={id:r.model,L1:[],L2:[]};order.push(r.model);}
-      if(r.error){by[r.model][r.level].push({r:r});continue;}
-      r.s=score(r.text);ok++;
-      if(r.s.score===3)pure++;
+      if(!by[r.model]){by[r.model]={id:r.model,L1:[],L2:[],good:0};order.push(r.model);}
+      r.s=r.error?null:score(r.text);
+      if(r.s){ok++;by[r.model].good++;if(r.s.score===3)pure++;}
       cost+=r.cost||0;
+      if(r.date)dates.push(r.date);
       by[r.model][r.level].push({r:r});
     }
-    var models=order.map(function(id){
-      var m=by[id],all=[],pur={L1:[],L2:[]},sc={L1:[],L2:[]},c=0,n=0;
-      ['L1','L2'].forEach(function(lv){m[lv].sort(function(a,b){return a.r.run-b.r.run;});
-        m[lv].forEach(function(x){if(x.r.s){all.push(x.r.s.score);sc[lv].push(x.r.s.score);pur[lv].push(x.r.s.purity);c+=x.r.cost||0;n++;}});});
-      m.mooscore=avg(all);m.p1=avg(pur.L1);m.p2=avg(pur.L2);m.cost=n?c/n:0;
+    /* a model with no scored answer at all (wrong id, only errors) is not shown */
+    var models=order.filter(function(id){return by[id].good>0;}).map(function(id){
+      var m=by[id],lvAvg=[],c=0,n=0;m.p={};m.w2=[];
+      LV.forEach(function(lv){
+        m[lv].sort(function(a,b){return a.r.run-b.r.run;});
+        var sc=[],pu=[];
+        m[lv].forEach(function(x){if(x.r.s){sc.push(x.r.s.score);pu.push(x.r.s.purity);if(lv==='L2')m.w2.push(x.r.s.words);}c+=x.r.cost||0;n++;});
+        if(sc.length)lvAvg.push(avg(sc));
+        m.p[lv]=pu.length?avg(pu):null;
+      });
+      /* MooScore = mean of the two level averages, so the hint level can't count twice; needs both levels */
+      m.mooscore=lvAvg.length===LV.length?avg(lvAvg):null;
+      m.cost=n?c/n:0;
       return m;
     });
-    models.sort(function(a,b){return b.mooscore-a.mooscore||(b.p2+b.p1)-(a.p2+a.p1);});
+    function key(v){return v===null?-1:v;}
+    /* ties: purer level 2, then the shorter level 2 answer (a short moo beats an endless one), then purer level 1 */
+    models.sort(function(a,b){
+      return key(b.mooscore)-key(a.mooscore)||key(b.p.L2)-key(a.p.L2)||avg(a.w2)-avg(b.w2)||key(b.p.L1)-key(a.p.L1);
+    });
 
-    var lv1=runs.filter(function(r){return r.level==='L1'&&r.s;}).length;
     document.getElementById('stamp').textContent='Last updated '+day(d.updated)+'. '+models.length+' models, '+ok+' answers.';
     document.getElementById('stats').innerHTML=
       '<div class="stat"><b>'+models.length+'</b><span>models tested</span></div>'+
@@ -436,15 +466,15 @@ Nomally, inflation means everything gets more expensive …</blockquote>
     var h='<thead><tr><th></th><th>Model</th><th>MooScore</th><th><span class="wd">Level </span>1</th><th><span class="wd">Level </span>2</th>'+
       '<th class="hide-sm">Moo purity</th><th class="hide-sm">Cost / answer</th></tr></thead><tbody>';
     models.forEach(function(m,i){
-      function chipsOf(lv){return '<div class="chips">'+m[lv].map(function(x){
-        return x.r.s?chip(x.r.s.score,'Run '+x.r.run+': '+pct(x.r.s.purity)+' moo'):'<span class="chip k0" title="Error">!</span>';}).join('')+'</div>';}
+      function chipsOf(lv){return '<div class="chips">'+(m[lv].length?m[lv].map(function(x){
+        return x.r.s?chip(x.r.s.score,'Run '+x.r.run+': '+pct(x.r.s.purity)+' moo'):'<span class="chip k0" title="No answer">–</span>';}).join(''):'<span class="pv">—</span>')+'</div>';}
+      function barOf(lv,c,lbl){var v=m.p[lv];
+        return '<div class="bar"><em>'+lbl+'</em><i><b style="width:'+(v===null?0:v*100).toFixed(1)+'%;--c:var('+c+')"></b></i><span>'+(v===null?'—':pct(v))+'</span></div>';}
       h+='<tr><td class="rk">'+(i+1)+'</td>'+
         '<td><div class="mn">'+esc(name(m.id))+'</div><div class="pv">'+esc(lab(m.id))+'</div></td>'+
-        '<td class="ms">'+m.mooscore.toFixed(2)+' <small>/ 3</small></td>'+
+        '<td class="ms">'+(m.mooscore===null?'—':m.mooscore.toFixed(2)+' <small>/ 3</small>')+'</td>'+
         '<td>'+chipsOf('L1')+'</td><td>'+chipsOf('L2')+'</td>'+
-        '<td class="bars hide-sm">'+
-          '<div class="bar"><em>L1</em><i><b style="width:'+(m.p1*100).toFixed(1)+'%;--c:var(--l1)"></b></i><span>'+pct(m.p1)+'</span></div>'+
-          '<div class="bar"><em>L2</em><i><b style="width:'+(m.p2*100).toFixed(1)+'%;--c:var(--l2)"></b></i><span>'+pct(m.p2)+'</span></div></td>'+
+        '<td class="bars hide-sm">'+barOf('L1','--l1','L1')+barOf('L2','--l2','L2')+'</td>'+
         '<td class="num hide-sm">'+money(m.cost)+'</td></tr>';
     });
     document.getElementById('lb').innerHTML=h+'</tbody>';
@@ -455,13 +485,14 @@ Nomally, inflation means everything gets more expensive …</blockquote>
       var out='';
       models.forEach(function(m){
         var rs=m[lv];if(!rs.length)return;
-        var best=-1;rs.forEach(function(x){if(x.r.s&&x.r.s.score>best)best=x.r.s.score;});
         out+='<details class="m"><summary><span class="mn">'+esc(name(m.id))+'<span class="pv">'+esc(m.id)+'</span></span>'+
           '<span class="chips">'+rs.map(function(x){return x.r.s?chip(x.r.s.score):'';}).join('')+'</span></summary><div class="runs">';
         rs.forEach(function(x){
           var r=x.r;
           out+='<div class="run"><div class="rh"><span>Run '+r.run+'</span><span class="sp"></span>';
+          if(r.finish==='length')out+='<span class="cut">cut off at the token limit</span>';
           if(r.s)out+='<span>'+pct(r.s.purity)+' moo · '+r.s.words+' words</span>'+chip(r.s.score);
+          else if(!r.error)out+='<span>no words to score</span>';
           out+='</div>'+(r.error?'<div class="err">The request failed: '+esc(r.error)+'</div>':'<pre class="tx">'+markMoo(String(r.text).trim())+'</pre>')+'</div>';
         });
         out+='</div></details>';
@@ -478,9 +509,12 @@ Nomally, inflation means everything gets more expensive …</blockquote>
     document.getElementById('m-set').innerHTML='<code>max_tokens</code> '+esc(st.max_tokens)+
       (st.reasoning?', <code>reasoning.effort</code> '+esc(st.reasoning.effort):'')+
       '. Temperature and every other setting stay at each model’s default.';
-    document.getElementById('m-runs').textContent='Each model answers each level '+
-      Math.max.apply(null,models.map(function(m){return Math.max(m.L1.length,m.L2.length);}))+
-      ' times. The runs were made on '+day(runs.length?runs[0].date:d.updated)+'.';
+    var cnt=[];models.forEach(function(m){LV.forEach(function(lv){if(m[lv].length)cnt.push(m[lv].length);});});
+    var lo=Math.min.apply(null,cnt),hi=Math.max.apply(null,cnt);
+    dates.sort();
+    var d0=dates.length?dates[0]:d.updated,d1=dates.length?dates[dates.length-1]:d.updated;
+    document.getElementById('m-runs').textContent='Each model answers each level '+(lo===hi?lo:'between '+lo+' and '+hi)+
+      ' times. '+(d0===d1?'All runs were made on '+day(d0)+'.':'The runs were made between '+day(d0)+' and '+day(d1)+'.');
   }
 
   var x=new XMLHttpRequest();
