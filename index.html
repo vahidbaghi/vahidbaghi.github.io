@@ -60,7 +60,16 @@ tr:hover .lnk-cell .nm{text-decoration:underline}
 @media (max-width:700px){ .jp-editor .live{font-size:16px;line-height:1.5} }
 .ok{color:#2ca02c}
 
-/* ── Out[2]: the message goes through a small data pass on its way out ── */
+/* ── Out[2]: the newest interactive work, linked to its page ── */
+table.dataframe td.tt{text-align:right;max-width:420px}
+table.dataframe td.tt a{unicode-bidi:plaintext}
+table.dataframe td.ds{text-align:right;max-width:440px;color:var(--jp-ui-font-color2);font-size:12.5px}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:2px;
+  border:1px solid var(--jp-border2);color:var(--jp-ui-font-color2);white-space:nowrap}
+.df-shape a{color:var(--jp-brand1);text-decoration:none}
+.df-shape a:hover{text-decoration:underline}
+
+/* ── Out[3]: the message goes through a small data pass on its way out ── */
 :root{--pp-err-bg:#fdd;--pp-bar:#2ca02c}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pp-err-bg:rgba(239,95,96,.16);--pp-bar:#5ec25e}}
 :root[data-theme="dark"]{--pp-err-bg:rgba(239,95,96,.16);--pp-bar:#5ec25e}
@@ -161,15 +170,37 @@ me<span class="o">.</span>contacts<span class="o">.</span><span class="f">sort_v
     </div>
   </div>
 
-  <div class="jp-cell" data-exec="send" data-manual>
+  <div class="jp-cell" data-exec="newest">
     <div class="jp-collapser"></div>
     <div class="jp-inner">
       <div class="jp-io">
         <div class="jp-prompt">[2]:</div>
-        <div class="jp-editor"><pre>me<span class="o">.</span><span class="f">send</span>(<span class="s">"""</span><textarea class="live" rows="1" dir="auto" spellcheck="false" aria-label="متن پیام" placeholder="پیامت رو این‌جا بنویس…"></textarea><span class="s">"""</span>)</pre></div>
+        <div class="jp-editor"><pre>me<span class="o">.</span>hobbies<span class="o">.</span><span class="f">sort_values</span>(<span class="s">"date"</span>)<span class="o">.</span><span class="f">tail</span>(<span class="n">1</span>)</pre></div>
       </div>
       <div class="jp-io res">
         <div class="jp-prompt out">Out[2]:</div>
+        <div class="jp-outputs">
+          <table class="dataframe"><thead><tr><th></th><th>title</th><th>kind</th><th class="hide-sm">about</th></tr></thead><tbody>
+            <tr><th class="l mono">۱۱۲</th>
+              <td class="tt"><a href="/hobby/moobench/">MooBench: which AI actually says moo?</a></td>
+              <td><span class="tag">نمودار</span></td>
+              <td class="ds hide-sm">به هوش مصنوعی می‌گوییم «من گاو هستم» و می‌خواهیم تورم را توضیح دهد. کدام مدل واقعاً فقط «ماااا» جواب می‌دهد؟</td></tr>
+          </tbody></table>
+          <div class="df-shape"><a href="/hobby/">همه‌ی کارهای تعاملی ←</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="jp-cell" data-exec="send" data-manual>
+    <div class="jp-collapser"></div>
+    <div class="jp-inner">
+      <div class="jp-io">
+        <div class="jp-prompt">[3]:</div>
+        <div class="jp-editor"><pre>me<span class="o">.</span><span class="f">send</span>(<span class="s">"""</span><textarea class="live" rows="1" dir="auto" spellcheck="false" aria-label="متن پیام" placeholder="پیامت رو این‌جا بنویس…"></textarea><span class="s">"""</span>)</pre></div>
+      </div>
+      <div class="jp-io res">
+        <div class="jp-prompt out">Out[3]:</div>
         <div class="jp-outputs"><div class="pipe" id="o-pipe"></div><pre class="jp-out-txt code" id="o-send"></pre></div>
       </div>
     </div>

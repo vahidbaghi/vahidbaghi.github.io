@@ -47,6 +47,7 @@ var Lab = (function () {
     { t: 'nb', name: 'posts.ipynb', href: '/blog/', id: 'blog', ind: 1 },
     { t: 'dir', name: 'hobby' },
     { t: 'nb', name: 'index.ipynb', href: '/hobby/', id: 'hobby', ind: 1 },
+    { t: 'file', name: 'moobench.html', href: '/hobby/moobench/', ind: 1 },
     { t: 'nb', name: 'tehran_metro.ipynb', href: '/hobby/tehran_metro_stations_betweenness_heatmap.html', ind: 1 },
     { t: 'nb', name: 'tehran_schools.ipynb', href: '/hobby/tehran_schools.html', ind: 1 },
     { t: 'nb', name: 'snapp_heatmap.ipynb', href: '/hobby/snapp_s-t_heatmap.html', ind: 1 },
