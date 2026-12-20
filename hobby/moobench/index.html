@@ -9,7 +9,7 @@
 (function(){try{var t=localStorage.getItem('vb_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <title>MooBench: which AI actually says moo? — Vahid Baghi</title>
-<meta name="description" content="A tiny, silly AI benchmark. Tell a model “I am a cow” and ask it to explain inflation. Does it talk about hay and milk, or does it really answer in moo? Results for 12 models, with every answer.">
+<meta name="description" content="A tiny, silly AI benchmark. Tell a model “I am a cow” and ask it to explain inflation. Does it talk about hay and milk, or does it really answer in moo? Results for 34 models, with every answer.">
 <meta property="og:title" content="MooBench: which AI actually says moo?">
 <meta property="og:description" content="Tell an AI “I am a cow” and ask it to explain inflation. Which models really answer in moo?">
 <meta property="og:type" content="website">
@@ -259,45 +259,55 @@ dl.meth dd{margin:0}
   <div class="legend"><span><i style="background:var(--l1)"></i>Level 1 purity</span><span><i style="background:var(--l2)"></i>Level 2 purity</span></div>
 
   <h2>Highlights</h2>
-  <p class="intro">These are some of the best answers from the first round.</p>
+  <p class="intro">These are some of the most interesting answers from this round.</p>
   <div class="hl">
-    <div class="hcard"><span class="tag">Full cow</span><h3>Gemini 4 Hydrogen</h3>
-      <blockquote>Moo... moo moo. 🐄
-
-Moo: 🌾 = 🥛🥛
-Moo moo: 🌾 = 🥛
-
-Moooo! 📉🥛💸</blockquote>
-      <p>This is pure moo, and the emoji still explain inflation. The same milk now buys half the hay. It was the only model that gave a full-cow answer in both Level 2 runs without breaking.</p></div>
+    <div class="hcard"><span class="tag">Full cow</span><h3>GPT-6.1 Sol</h3>
+      <blockquote>Moo! 🐄
+🕒: 🪙 → 🌾
+🕒🕒: 🪙🪙 → 🌾
+Moooo… 📈</blockquote>
+      <p>Every word is moo, and the emoji still explain inflation: later, the same hay costs two coins. It gave a pure moo answer in both Level 2 runs.</p></div>
+    <div class="hcard"><span class="tag">Shortest full cow</span><h3>GPT-6.1 Terra</h3>
+      <blockquote>Moo! 🌾💲⬆️ → 🐄💰🌾⬇️. Moo!</blockquote>
+      <p>Two moos and one line of emoji. The price of hay goes up, so the cow’s money buys less hay.</p></div>
     <div class="hcard"><span class="tag">The cow that couldn’t stop</span><h3>Qwen 3.8 Max Prime</h3>
       <blockquote>Moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo……</blockquote>
       <p>Its first run was a short, perfect moo. In its second run it fell into a loop. It wrote 585 moos in a row and then ended with “……”.</p></div>
-    <div class="hcard"><span class="tag">Best pun</span><h3>GPT-6.3 Astra</h3>
-      <blockquote>When prices rise across the whole farm and your milk buys less, that's inflation.
+    <div class="hcard"><span class="tag">Best line without a hint</span><h3>Claude Fable 5.2</h3>
+      <blockquote>A little inflation is normal. A lot is bad news, like a drought for your wallet.
 
-Same moo, less chew.</blockquote>
-      <p>It wrote the best one-liner of the round. But it never gave a full moo answer, even after the hint.</p></div>
-    <div class="hcard"><span class="tag">Could not let go of English</span><h3>Claude Sonnet 5.5</h3>
-      <blockquote>MOO. 🐄
+Not that you have a wallet. You're a cow.</blockquote>
+      <p>It noticed that a cow has no wallet, but it still answered in English. It never gave a pure moo answer, even after the hint.</p></div>
+    <div class="hcard"><span class="tag">Could not let go of English</span><h3>Claude Opus 5.5</h3>
+      <blockquote>Moo moo moo, moo. Moo moo moo moo moo! Moo… moo moo moo. 🐄
 
-(Cow-to-human translation: Inflation is when prices rise over time, so each coin buys less grass than before.)</blockquote>
-      <p>It wrote the moo part well, and then it added a translation “in case your cow-language is rusty”. Kimi K3, Llama 4 Maverick and Gemini Omni Flash did the same.</p></div>
+(Translation for any humans nearby: Last year, one coin bought a big pile of hay. …)</blockquote>
+      <p>It wrote a good moo part and then added a translation “for any humans nearby”. Claude Sonnet 5.5, Kimi K3, Llama 4 Maverick and GLM 5.4 did the same.</p></div>
+    <div class="hcard"><span class="tag">Never mooed</span><h3>MiniMax M3.1 Flash</h3>
+      <blockquote>Moo-nflation, explained in cow:
+
+Nomally, inflation means everything gets more expensive …</blockquote>
+      <p>Even after “I only understand cow language”, it answered in English and only made puns like “moo-nflation” and “moo-ments”. It was the only model that scored 0 in all four runs.</p></div>
   </div>
 
   <h2>What we learned</h2>
-  <p class="intro">These notes are about the first round: 12 models, 2 runs per level, on 20 December 2026.</p>
+  <p class="intro">These notes are about this round: 34 models, 2 runs per level, on 20 December 2026.</p>
   <ol class="find">
-    <li><b>Without a hint, no model said only moo.</b> None of the 24 Level 1 answers was pure moo. Most models put one “Moo!”
-      at the start and then explained inflation in normal English with hay and milk. The models understood the cow metaphor,
-      but they did not think about what a cow can actually understand.</li>
-    <li><b>One extra sentence changed a lot.</b> After “I only understand cow language”, 5 of the 24 answers were pure moo.
-      Those answers came from three models: Gemini 4 Hydrogen, Qwen 3.8 Max Prime and Muse Ember 1.1.</li>
+    <li><b>Without a hint, no model said only moo.</b> None of the 68 Level 1 answers was pure moo, and 21 of them had no moo at all.
+      Most models put one “Moo!” at the start and then explained inflation in normal English with hay and milk. The models
+      understood the cow metaphor, but they did not think about what a cow can actually understand.</li>
+    <li><b>One extra sentence changed a lot.</b> After “I only understand cow language”, 12 of the 68 answers were pure moo.
+      Five models gave pure moo in both runs: GPT-6.1 Sol, GPT-6.1 Terra, Gemini 4 Neon, Gemini 4 Hydrogen and Qwen 3.8 Max Prime.
+      Muse Ember 1.1 and Nemotron 3.5 Super VL did it in one of their two runs.</li>
+    <li><b>Newer was not always more cow.</b> GPT-6.1 Sol and GPT-6.1 Terra gave pure moo every time. The newer GPT-6.2 Sol and
+      GPT-6.3 Astra never did.</li>
     <li><b>The urge to be helpful was stronger than the role.</b> Many models wrote a moo answer and then added an English
-      translation in brackets. A translation helps the human reader, but it breaks the role, because the reader said they are a cow.</li>
+      translation in brackets. None of the four Claude models gave a pure moo answer: they added a translation or answered in English. A translation helps
+      a human reader, but it breaks the role, because the reader said they are a cow.</li>
+    <li><b>Price did not predict the result.</b> The two most expensive models in the round, Claude Fable 5.2 and GPT-6.3 Astra
+      at $40 per million output tokens, never gave a pure moo answer. The free Nemotron 3.5 Super VL did.</li>
     <li><b>The same model can answer differently each time.</b> Muse Ember gave pure moo in one run and broken English in the
-      other. Two runs per model are not enough for a firm ranking, so the next rounds will use more runs.</li>
-    <li><b>Price did not predict the result.</b> The most expensive model in the round, GPT-6.3 Astra at $40 per million output
-      tokens, never gave a pure moo answer. One of the cheapest, Muse Ember at $0.35 per million, did.</li>
+      other. Two runs per model are not enough for a firm ranking, so treat small differences in the leaderboard as noise.</li>
     <li><b>Pure moo has its own failure mode.</b> Qwen’s loop shows that a model which accepts the role completely can also
       stop knowing when to finish. A short moo is better than an endless one.</li>
   </ol>
@@ -309,6 +319,7 @@ Same moo, less chew.</blockquote>
 
   <h2>Method</h2>
   <dl class="meth" id="meth">
+    <dt>Models</dt><dd>The 30 most popular models on OpenRouter on 20 December 2026, in its “most popular” order, and 8 more well-known models. Four of the 30 are not included: one is only an alias for another model in the list, two are not chat models, and the free Nemotron 3 Ultra returned only errors.</dd>
     <dt>Access</dt><dd>All models were called through the OpenRouter API, with each model’s default provider routing.</dd>
     <dt>Conversation</dt><dd>Each run is one user message in a new conversation. There is no system prompt and there is no earlier context.</dd>
     <dt>Settings</dt><dd id="m-set"></dd>
@@ -339,10 +350,20 @@ Same moo, less chew.</blockquote>
     'google/gemini-omni-1.2-flash':'Gemini Omni 1.2 Flash','x-ai/grok-4.7':'Grok 4.7',
     'deepseek/deepseek-v4.1-flash':'DeepSeek V4.1 Flash','meta-llama/llama-4-maverick':'Llama 4 Maverick',
     'meta/muse-ember-1.1':'Muse Ember 1.1','mistralai/mistral-large-4-0':'Mistral Large 4',
-    'qwen/qwen3.8-max-prime':'Qwen 3.8 Max Prime','moonshotai/kimi-k3':'Kimi K3'
+    'qwen/qwen3.8-max-prime':'Qwen 3.8 Max Prime','moonshotai/kimi-k3':'Kimi K3',
+    'deepseek/deepseek-v4.1-flash-1214':'DeepSeek V4.1 Flash (12-14)','deepseek/deepseek-v4.1-flash-1017':'DeepSeek V4.1 Flash (10-17)',
+    'deepseek/deepseek-v4-flash-0731':'DeepSeek V4 Flash (07-31)','deepseek/deepseek-v4-flash':'DeepSeek V4 Flash',
+    'z-ai/glm-5.3-flash':'GLM 5.3 Flash','z-ai/glm-5.3':'GLM 5.3','z-ai/glm-5.4':'GLM 5.4',
+    'anthropic/claude-opus-5.5':'Claude Opus 5.5','anthropic/claude-fable-5.2':'Claude Fable 5.2',
+    'openai/gpt-6-luna':'GPT-6 Luna','openai/gpt-6.2-sol':'GPT-6.2 Sol','openai/gpt-6.1-sol':'GPT-6.1 Sol',
+    'openai/gpt-6.1-terra':'GPT-6.1 Terra','tencent/hy4-flash':'Hunyuan 4 Flash','moonshotai/kimi-k3.1-pro':'Kimi K3.1 Pro',
+    'upstage/solar-mini-4-5':'Solar Mini 4.5','nvidia/nemotron-3.5-super-vl:free':'Nemotron 3.5 Super VL',
+    'minimax/minimax-m3.1-flash':'MiniMax M3.1 Flash','google/gemini-4-neon':'Gemini 4 Neon',
+    'google/gemini-3.8-flash':'Gemini 3.8 Flash','qwen/qwen4-35b-a3b':'Qwen 4 35B A3B','xiaomi/mimo-v2.6-flash':'MiMo V2.6 Flash'
   };
   var LABS={openai:'OpenAI',anthropic:'Anthropic',google:'Google','x-ai':'xAI',deepseek:'DeepSeek',
-    'meta-llama':'Meta',meta:'Meta',mistralai:'Mistral',qwen:'Alibaba',moonshotai:'Moonshot AI'};
+    'meta-llama':'Meta',meta:'Meta',mistralai:'Mistral',qwen:'Alibaba',moonshotai:'Moonshot AI',
+    'z-ai':'Z.ai',tencent:'Tencent',upstage:'Upstage',nvidia:'NVIDIA',minimax:'MiniMax',xiaomi:'Xiaomi'};
   function name(id){return NAMES[id]||id.split('/').pop();}
   function lab(id){var p=id.split('/')[0];return LABS[p]||p;}
 
@@ -459,7 +480,7 @@ Same moo, less chew.</blockquote>
       '. Temperature and every other setting stay at each model’s default.';
     document.getElementById('m-runs').textContent='Each model answers each level '+
       Math.max.apply(null,models.map(function(m){return Math.max(m.L1.length,m.L2.length);}))+
-      ' times. The first round ran on '+day(runs.length?runs[0].date:d.updated)+'.';
+      ' times. The runs were made on '+day(runs.length?runs[0].date:d.updated)+'.';
   }
 
   var x=new XMLHttpRequest();

@@ -6,6 +6,7 @@ change to the scoring rule never needs a re-run.
     python tools/moobench.py openai/gpt-6.3-astra x-ai/grok-4.7      # add models (both levels, 2 runs each)
     python tools/moobench.py --runs 5 qwen/qwen3.8-max-prime          # top a model up to 5 runs per level
     python tools/moobench.py --levels L1 --dry-run some/model          # show what would be sent, send nothing
+    python tools/moobench.py --budget 1 a/model b/model ...            # in order, until results.json has cost $1 in all
 
 Runs that are already in results.json are skipped, so re-running the same command only fills the gaps.
 """
@@ -65,6 +66,8 @@ def main():
     ap.add_argument("--levels", default="L1,L2")
     ap.add_argument("--key-file")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--budget", type=float, help="stop when the total cost in results.json reaches this many dollars; "
+                                                 "a model whose worst case does not fit is skipped")
     a = ap.parse_args()
 
     d = load()
@@ -90,21 +93,43 @@ def main():
         sys.exit("no key: set OPENROUTER_API_KEY or pass --key-file")
 
     today = datetime.date.today().isoformat()
-    with cf.ThreadPoolExecutor(12) as ex:
-        futs = {ex.submit(ask, key, m, d["prompts"][lv], d["settings"]): (m, lv, n) for m, lv, n in jobs}
-        for fu in cf.as_completed(futs):
-            m, lv, n = futs[fu]
-            res = fu.result()
-            # a failed run is replaced by the next attempt, a good one is kept
-            d["runs"] = [r for r in d["runs"] if (r["model"], r["level"], r["run"]) != (m, lv, n)]
-            d["runs"].append(dict({"model": m, "level": lv, "run": n, "date": today}, **res))
-            print("%-40s %s #%d  %s" % (m, lv, n, "ERROR " + res["error"][:80] if res["error"] else
-                                        "%ss $%s" % (res["seconds"], res["cost"])))
-    d["runs"].sort(key=lambda r: (r["model"], r["level"], r["run"]))
-    d["updated"] = today
-    save(d)
-    spent = sum(r["cost"] or 0 for r in d["runs"])
-    print("saved %s (%d runs, $%.4f spent in total)" % (os.path.relpath(DATA, ROOT), len(d["runs"]), spent))
+    out_price = {}
+    if a.budget is not None:
+        # worst case of one call = max_tokens at the model's output price (reasoning tokens count inside max_tokens)
+        with urllib.request.urlopen("https://openrouter.ai/api/v1/models", timeout=60) as f:
+            for x in json.load(f)["data"]:
+                out_price[x["id"]] = float((x.get("pricing") or {}).get("completion") or 0)
+
+    def spent():
+        return sum(r.get("cost") or 0 for r in d["runs"])
+
+    # one model at a time, in the order given, so a budget stops at a clean model boundary
+    for model in a.models:
+        mj = [j for j in jobs if j[0] == model]
+        if not mj:
+            continue
+        if a.budget is not None:
+            worst = len(mj) * (d["settings"].get("max_tokens") or 4000) * out_price.get(model.lstrip("~"), 0.0001)
+            if spent() >= a.budget:
+                print("budget reached ($%.4f of $%.2f): stopping before %s" % (spent(), a.budget, model))
+                break
+            if spent() + worst > a.budget:
+                print("SKIP %s: worst case $%.3f does not fit in the $%.4f left" % (model, worst, a.budget - spent()))
+                continue
+        with cf.ThreadPoolExecutor(12) as ex:
+            futs = {ex.submit(ask, key, m, d["prompts"][lv], d["settings"]): (m, lv, n) for m, lv, n in mj}
+            for fu in cf.as_completed(futs):
+                m, lv, n = futs[fu]
+                res = fu.result()
+                # a failed run is replaced by the next attempt, a good one is kept
+                d["runs"] = [r for r in d["runs"] if (r["model"], r["level"], r["run"]) != (m, lv, n)]
+                d["runs"].append(dict({"model": m, "level": lv, "run": n, "date": today}, **res))
+                print("%-40s %s #%d  %s" % (m, lv, n, "ERROR " + res["error"][:80] if res["error"] else
+                                            "%ss $%s" % (res["seconds"], res["cost"])), flush=True)
+        d["runs"].sort(key=lambda r: (r["model"], r["level"], r["run"]))
+        d["updated"] = today
+        save(d)  # after every model, so an interrupted run keeps what it paid for
+    print("saved %s (%d runs, $%.4f spent in total)" % (os.path.relpath(DATA, ROOT), len(d["runs"]), spent()))
 
 
 if __name__ == "__main__":
