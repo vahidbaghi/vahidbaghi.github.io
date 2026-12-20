@@ -23,7 +23,10 @@
 
   var ENDPOINT = 'https://hello-world-wild-field-dc82.vbaghi.workers.dev/?message=';
   var MAX = 2000;
-  var FAIL = 'نرسید. دوباره امتحان کن، یا به vbaghi@gmail.com ایمیل بزن.';
+  /* an English page (<html lang="en">) gets the floating box in English; every other page is unchanged */
+  var EN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
+  var FAIL = EN ? 'It did not arrive. Please try again, or email vbaghi@gmail.com.'
+               : 'نرسید. دوباره امتحان کن، یا به vbaghi@gmail.com ایمیل بزن.';
 
   function pageTitle() {
     var og = document.querySelector('meta[property="og:title"]');
@@ -51,7 +54,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
-  function fa(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d] }) }
+  function fa(n) { return EN ? String(n) : String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d] }) }
 
   /* ── 1. notebook pages: one more cell at the end ─────────────────── */
   function notebook(cells) {
@@ -215,7 +218,7 @@
       '.w{--bg:#ffffff;--fg:rgba(0,0,0,.87);--fg2:rgba(0,0,0,.56);--fg3:rgba(0,0,0,.40);' +
         '--bd:#e0e0e0;--field:#f7f7f7;--brand:#2196f3;--ok:#2a8f2a;--warn:#c27a00;' +
         '--shadow:0 6px 28px rgba(0,0,0,.16),0 1px 4px rgba(0,0,0,.10);--scrim:rgba(0,0,0,.32);' +
-        'font-family:Vazirmatn,Tahoma,system-ui,sans-serif;font-size:14px;line-height:1.6;color:var(--fg);direction:rtl}' +
+        'font-family:Vazirmatn,Tahoma,system-ui,sans-serif;font-size:14px;line-height:1.6;color:var(--fg);direction:' + (EN ? 'ltr' : 'rtl') + '}' +
       '.w.dark{--bg:#212121;--fg:rgba(255,255,255,.88);--fg2:rgba(255,255,255,.60);--fg3:rgba(255,255,255,.40);' +
         '--bd:#464646;--field:#2a2a2a;--brand:#42a5f5;--ok:#5ec25e;--warn:#f0b429;' +
         '--shadow:0 6px 28px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.4);--scrim:rgba(0,0,0,.55)}' +
@@ -242,7 +245,7 @@
       'textarea{display:block;width:100%;min-height:110px;max-height:45vh;resize:vertical;padding:10px 11px;' +
         'border:1px solid var(--bd);border-radius:7px;background:var(--field);color:var(--fg);' +
         'font:15px/1.65 Vazirmatn,Tahoma,system-ui,sans-serif;outline:none}' +
-      'textarea:placeholder-shown{direction:rtl}' +
+      (EN ? '' : 'textarea:placeholder-shown{direction:rtl}') +
       'textarea::placeholder{color:var(--fg3)}' +
       'textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(33,150,243,.16)}' +
       '.ft{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}' +
@@ -264,14 +267,14 @@
       '<div class="w">' +
         '<button class="fab" type="button" aria-haspopup="dialog">' +
           '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h12a1.5 1.5 0 011.5 1.5v7a1.5 1.5 0 01-1.5 1.5H9l-3.6 2.8v-2.8H4A1.5 1.5 0 012.5 13V6A1.5 1.5 0 014 4.5z"/></svg>' +
-          '<span>نظر</span></button>' +
+          '<span>' + (EN ? 'Comment' : 'نظر') + '</span></button>' +
         '<div class="scrim"></div>' +
-        '<div class="p" role="dialog" aria-modal="false" aria-label="نظر درباره‌ی این صفحه" hidden>' +
-          '<div class="hd"><p class="ttl">نظرت درباره‌ی «<bdi></bdi>» چیه؟</p>' +
-            '<button class="x" type="button" aria-label="بستن">×</button></div>' +
-          '<p class="note">جایی منتشر نمی‌شه؛ ناشناس و مستقیم به خودم می‌رسه.</p>' +
-          '<textarea dir="auto" maxlength="' + MAX + '" aria-label="متن نظر" placeholder="بنویس…"></textarea>' +
-          '<div class="ft"><button class="send" type="button">ارسال</button>' +
+        '<div class="p" role="dialog" aria-modal="false" aria-label="' + (EN ? 'Comment on this page' : 'نظر درباره‌ی این صفحه') + '" hidden>' +
+          '<div class="hd"><p class="ttl">' + (EN ? 'What do you think of “<bdi></bdi>”?' : 'نظرت درباره‌ی «<bdi></bdi>» چیه؟') + '</p>' +
+            '<button class="x" type="button" aria-label="' + (EN ? 'Close' : 'بستن') + '">×</button></div>' +
+          '<p class="note">' + (EN ? 'It is not published anywhere. It reaches me directly and anonymously.' : 'جایی منتشر نمی‌شه؛ ناشناس و مستقیم به خودم می‌رسه.') + '</p>' +
+          '<textarea dir="auto" maxlength="' + MAX + '" aria-label="' + (EN ? 'Your comment' : 'متن نظر') + '" placeholder="' + (EN ? 'Write here…' : 'بنویس…') + '"></textarea>' +
+          '<div class="ft"><button class="send" type="button">' + (EN ? 'Send' : 'ارسال') + '</button>' +
             '<span class="msg"></span><span class="cnt" hidden></span></div>' +
         '</div>' +
       '</div>';
@@ -389,9 +392,9 @@
     function send() {
       if (sending) return;
       var text = ta.value.trim();
-      if (!text) { msg.className = 'msg err'; msg.textContent = 'اول نظرت رو بنویس.'; ta.focus(); return }
+      if (!text) { msg.className = 'msg err'; msg.textContent = EN ? 'Please write your comment first.' : 'اول نظرت رو بنویس.'; ta.focus(); return }
       sending = true; btn.disabled = true; ta.readOnly = true;
-      msg.className = 'msg'; msg.textContent = 'در حال ارسال…';
+      msg.className = 'msg'; msg.textContent = EN ? 'Sending…' : 'در حال ارسال…';
       post(text).then(function (ok) {
         sending = false; btn.disabled = false; ta.readOnly = false;
         /* the disabled button dropped the focus; on a phone that would
@@ -399,7 +402,7 @@
         if (isOpen() && matchMedia('(hover:hover)').matches) ta.focus();
         if (ok) {
           ta.value = ''; count();
-          msg.className = 'msg ok'; msg.textContent = '✓ رسید، ممنون.';
+          msg.className = 'msg ok'; msg.textContent = EN ? '✓ It arrived. Thank you.' : '✓ رسید، ممنون.';
         } else {
           msg.className = 'msg err'; msg.textContent = FAIL;
         }

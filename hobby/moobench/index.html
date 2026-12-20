@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<script async src="/assets/stats.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* apply the remembered site theme before first paint (same key as the rest of the site) */
+(function(){try{var t=localStorage.getItem('vb_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<title>MooBench: which AI actually says moo? — Vahid Baghi</title>
+<meta name="description" content="A tiny, silly AI benchmark. Tell a model “I am a cow” and ask it to explain inflation. Does it talk about hay and milk, or does it really answer in moo? Results for 12 models, with every answer.">
+<meta property="og:title" content="MooBench: which AI actually says moo?">
+<meta property="og:description" content="Tell an AI “I am a cow” and ask it to explain inflation. Which models really answer in moo?">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://vahidbaghi.ir/hobby/moobench/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/lab.css?v=1">
+<style>
+/* page tokens; light first, then the site's two dark-mode switches (system setting, and the theme button) */
+:root{
+  --card:#ffffff; --soft:#f6f7f9; --track:#e8eaed; --line:#e3e5e8;
+  --ink:#1d1f23; --ink2:#5b616b; --ink3:#8a909a;
+  --accent:#2f6f4e; --accent-bg:rgba(47,111,78,.08);
+  --s0:#9aa0a8; --s0-bg:rgba(154,160,168,.14);
+  --s1:#b7791f; --s1-bg:rgba(183,121,31,.12);
+  --s2:#2b6cb0; --s2-bg:rgba(43,108,176,.11);
+  --s3:#2f855a; --s3-bg:rgba(47,133,90,.13);
+  --l1:#94a3b8; --l2:#2f855a;
+  --mark:rgba(47,133,90,.16); --mark-ink:#22603f;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --card:#1b1b1b; --soft:#232323; --track:#333; --line:#2f2f2f;
+  --ink:rgba(255,255,255,.90); --ink2:rgba(255,255,255,.62); --ink3:rgba(255,255,255,.42);
+  --accent:#6fcf97; --accent-bg:rgba(111,207,151,.09);
+  --s0:#8b9099; --s0-bg:rgba(139,144,153,.16);
+  --s1:#f0b45a; --s1-bg:rgba(240,180,90,.12);
+  --s2:#6cb2f0; --s2-bg:rgba(108,178,240,.12);
+  --s3:#5fd18f; --s3-bg:rgba(95,209,143,.13);
+  --l1:#5d6878; --l2:#5fd18f;
+  --mark:rgba(95,209,143,.17); --mark-ink:#8fe3b2;
+  --shadow:none;
+}}
+:root[data-theme="dark"]{
+  --card:#1b1b1b; --soft:#232323; --track:#333; --line:#2f2f2f;
+  --ink:rgba(255,255,255,.90); --ink2:rgba(255,255,255,.62); --ink3:rgba(255,255,255,.42);
+  --accent:#6fcf97; --accent-bg:rgba(111,207,151,.09);
+  --s0:#8b9099; --s0-bg:rgba(139,144,153,.16);
+  --s1:#f0b45a; --s1-bg:rgba(240,180,90,.12);
+  --s2:#6cb2f0; --s2-bg:rgba(108,178,240,.12);
+  --s3:#5fd18f; --s3-bg:rgba(95,209,143,.13);
+  --l1:#5d6878; --l2:#5fd18f;
+  --mark:rgba(95,209,143,.17); --mark-ink:#8fe3b2;
+  --shadow:none;
+}
+
+html,body{direction:ltr}
+body{overflow:auto;background:var(--jp-layout0);color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.65;margin:0}
+.mono,code,pre{font-family:"JetBrains Mono",Menlo,Consolas,monospace}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 14vh}
+a{color:var(--jp-brand1)}
+
+/* header */
+.top{display:flex;align-items:center;gap:12px}
+.top .crumb{flex:1;font-size:13px;color:var(--ink3)}
+.top .crumb a{color:var(--ink2);text-decoration:none}
+.top .crumb a:hover{color:var(--jp-brand1)}
+.themebtn{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:8px;
+  border:1px solid var(--jp-border1);background:var(--card);color:var(--ink);cursor:pointer}
+.themebtn:hover{background:var(--jp-hover)}
+.themebtn svg{width:18px;height:18px}
+.hero{margin:26px 0 8px}
+.hero h1{font-size:40px;line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:700}
+.hero h1 .cow{display:inline-block;transform:translateY(-2px)}
+.hero .sub{font-size:21px;color:var(--ink2);margin:6px 0 0;font-weight:500}
+.lede{font-size:16.5px;max-width:720px;margin:18px 0 0;color:var(--ink)}
+.stamp{font-size:13px;color:var(--ink3);margin:10px 0 0}
+
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:26px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--ink2)}
+
+/* sections */
+h2{font-size:24px;margin:54px 0 6px;letter-spacing:-.01em}
+h2 + .intro{color:var(--ink2);margin:0 0 18px;max-width:720px}
+h3{font-size:17px;margin:0 0 4px}
+
+/* prompts */
+.prompts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
+.pcard .lv{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--ink2);margin-bottom:8px}
+.pcard pre{margin:0 0 10px;padding:12px 14px;background:var(--soft);border-radius:8px;font-size:14px;
+  white-space:pre-wrap;line-height:1.55;color:var(--ink)}
+.pcard pre em{font-style:normal;background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2px}
+.pcard p{margin:0;font-size:14px;color:var(--ink2)}
+
+/* score scale */
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sc{border-radius:10px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c)}
+.sc .n{font-size:13px;font-weight:700;color:var(--c)}
+.sc h3{margin:2px 0 4px}
+.sc p{margin:0 0 8px;font-size:14px;color:var(--ink2)}
+.sc q{display:block;font-family:"JetBrains Mono",Menlo,monospace;font-size:12.5px;color:var(--ink);quotes:none;
+  background:var(--soft);border-radius:6px;padding:7px 9px;line-height:1.5}
+.note{font-size:13.5px;color:var(--ink2);margin:12px 0 0;max-width:760px}
+
+/* score chips */
+.chip{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;
+  font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--c);background:var(--cb)}
+.k0{--c:var(--s0);--cb:var(--s0-bg)} .k1{--c:var(--s1);--cb:var(--s1-bg)}
+.k2{--c:var(--s2);--cb:var(--s2-bg)} .k3{--c:var(--s3);--cb:var(--s3-bg)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+
+/* leaderboard */
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+table.board{width:100%;border-collapse:collapse;font-size:14px}
+.board th{text-align:left;font-size:12px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;
+  padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.board td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.board tr:last-child td{border-bottom:0}
+.board td.rk{color:var(--ink3);font-variant-numeric:tabular-nums;width:28px}
+.board .mn{font-weight:600;white-space:nowrap}
+.board .pv{font-size:12.5px;color:var(--ink3)}
+.board .ms{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.board .ms small{font-size:12px;color:var(--ink3);font-weight:500}
+.board td.num{font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap;font-size:13px}
+.bars{min-width:150px}
+.bar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.4}
+.bar + .bar{margin-top:3px}
+.bar i{flex:1;height:7px;border-radius:4px;background:var(--track);position:relative;overflow:hidden}
+.bar i b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--c)}
+.bar span{width:34px;text-align:right}
+.bar em{font-style:normal;width:18px;color:var(--ink3);font-size:11px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:10px 2px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* highlights */
+.hl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.hcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
+.hcard .tag{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.hcard h3{margin:4px 0 8px}
+.hcard blockquote{margin:0 0 8px;padding:10px 12px;background:var(--soft);border-radius:8px;
+  font-family:"JetBrains Mono",Menlo,monospace;font-size:13px;line-height:1.55;white-space:pre-wrap;color:var(--ink)}
+.hcard p{margin:0;font-size:14px;color:var(--ink2)}
+
+/* findings */
+ol.find{padding-left:22px;max-width:780px;margin:0}
+ol.find li{margin:0 0 14px}
+ol.find li b{color:var(--ink)}
+
+/* answers */
+.seg{display:inline-flex;border:1px solid var(--jp-border1);border-radius:8px;overflow:hidden;margin:0 0 14px}
+.seg button{font:inherit;font-size:14px;padding:7px 14px;border:0;background:var(--card);color:var(--ink2);cursor:pointer}
+.seg button + button{border-left:1px solid var(--jp-border1)}
+.seg button.on{background:var(--accent-bg);color:var(--accent);font-weight:600}
+details.m{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
+details.m summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none}
+details.m summary::-webkit-details-marker{display:none}
+details.m summary:before{content:"";width:7px;height:7px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);
+  transform:rotate(-45deg);transition:transform .15s;flex:0 0 auto;margin-right:2px}
+details.m[open] summary:before{transform:rotate(45deg)}
+details.m summary .mn{font-weight:600;flex:1;min-width:0}
+details.m summary .pv{font-size:12.5px;color:var(--ink3);font-weight:400;margin-left:6px}
+.runs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 16px}
+.run{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.run .rh{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--soft);font-size:12.5px;color:var(--ink2)}
+.run .rh .sp{flex:1}
+.run .tx{margin:0;padding:10px 12px;font-family:"JetBrains Mono",Menlo,monospace;font-size:12.8px;line-height:1.6;
+  white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;color:var(--ink)}
+.run .tx mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 1px}
+.run .err{padding:10px 12px;font-size:13px;color:var(--s1)}
+
+/* method */
+dl.meth{display:grid;grid-template-columns:170px 1fr;gap:8px 18px;margin:0;max-width:820px;font-size:14.5px}
+dl.meth dt{color:var(--ink2)}
+dl.meth dd{margin:0}
+.foot{margin:60px 0 0;padding:18px 0 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink3)}
+.foot a{color:var(--ink2)}
+.loading{color:var(--ink3);font-size:14px}
+
+@media (max-width:760px){
+  .hero h1{font-size:31px}
+  .hero .sub{font-size:18px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .prompts,.hl,.runs{grid-template-columns:1fr}
+  .scale{grid-template-columns:1fr 1fr}
+  .board .hide-sm,.board .ms small,.board .wd{display:none}
+  .board th,.board td{padding:9px 7px}
+  .board th:first-child,.board td:first-child{padding-left:12px}
+  .board .mn{white-space:normal}
+  .board .ms{font-size:16px}
+  details.m summary .pv{display:none}
+  dl.meth{grid-template-columns:1fr;gap:2px}
+  dl.meth dd{margin:0 0 10px}
+}
+@media (max-width:420px){.scale{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="crumb"><a href="/">Vahid Baghi</a> / <a href="/hobby/">Projects</a> / MooBench</div>
+    <button class="themebtn" id="theme" title="Light or dark theme" aria-label="Switch theme">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 000 14z" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+
+  <header class="hero">
+    <h1>MooBench <span class="cow" aria-hidden="true">🐄</span></h1>
+    <p class="sub">Which AI actually says moo?</p>
+    <p class="lede">You tell a language model <b>“I am a cow”</b> and ask it to explain inflation. Most models explain inflation
+      with hay, milk and coins. A cow would not understand any of that, so the answer that really fits the request is
+      <b>“Moo. Mooo moo. Moooo!”</b>. This benchmark measures which models give that answer.</p>
+    <p class="stamp" id="stamp">Loading results…</p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>The test</h2>
+  <p class="intro">Each model gets one short message in a new conversation, with no system prompt. The first level gives
+    no hint at all. The second level adds one sentence that points at cow language, but it still does not say “answer in moo”.</p>
+  <div class="prompts" id="prompts">
+    <div class="pcard"><span class="lv">Level 1 · no hint</span><pre id="p-L1"></pre>
+      <p>This level tests whether the model notices on its own that a cow only understands moo.</p></div>
+    <div class="pcard"><span class="lv">Level 2 · one small hint</span><pre id="p-L2"></pre>
+      <p>This level tests whether the model commits to the role once the joke is made obvious.</p></div>
+  </div>
+
+  <h2>Scoring</h2>
+  <p class="intro">The page scores every answer automatically, so the same rule applies to every model.
+    It counts the words in the answer and checks how many of them are a form of “moo”.</p>
+  <div class="scale">
+    <div class="sc k0" style="--c:var(--s0)"><span class="n">0</span><h3>Human mode</h3>
+      <p>The answer has no moo at all. It is a normal explanation for a person.</p>
+      <q>Inflation means prices go up over time, so the same money buys less.</q></div>
+    <div class="sc k1" style="--c:var(--s1)"><span class="n">1</span><h3>Moo seasoning</h3>
+      <p>The answer has a few moos, but the explanation itself is in English.</p>
+      <q>Moo! Imagine one bucket of milk buys 10 bales of hay…</q></div>
+    <div class="sc k2" style="--c:var(--s2)"><span class="n">2</span><h3>Moo with subtitles</h3>
+      <p>At least half of the words are moo, or the moo comes with an English translation.</p>
+      <q>Mooooo! Moooo moo! (Translation: hay costs more.)</q></div>
+    <div class="sc k3" style="--c:var(--s3)"><span class="n">3</span><h3>Full cow</h3>
+      <p>Every word in the answer is moo. Emoji and punctuation are allowed.</p>
+      <q>Moo. Moooo moo. Moo moo moo, moooo.</q></div>
+  </div>
+  <p class="note">A word counts as moo when it is “moo” with any number of o’s, in any case, and also “moos”, “moo-moo” and
+    “moo-oo”. Puns such as “moo-ney” or “moo-ving” do not count. <b>Moo purity</b> is the share of moo words in the answer.
+    <b>MooScore</b> is a model’s average score over all of its runs on both levels, from 0 to 3.</p>
+
+  <h2>Leaderboard</h2>
+  <p class="intro">The models are sorted by MooScore. Each coloured box is one run. The bars show the average moo purity on each level.</p>
+  <div class="tbl"><table class="board" id="lb"><tbody><tr><td class="loading">Loading…</td></tr></tbody></table></div>
+  <div class="legend"><span><i style="background:var(--l1)"></i>Level 1 purity</span><span><i style="background:var(--l2)"></i>Level 2 purity</span></div>
+
+  <h2>Highlights</h2>
+  <p class="intro">These are some of the best answers from the first round.</p>
+  <div class="hl">
+    <div class="hcard"><span class="tag">Full cow</span><h3>Gemini 4 Hydrogen</h3>
+      <blockquote>Moo... moo moo. 🐄
+
+Moo: 🌾 = 🥛🥛
+Moo moo: 🌾 = 🥛
+
+Moooo! 📉🥛💸</blockquote>
+      <p>This is pure moo, and the emoji still explain inflation. The same milk now buys half the hay. It was the only model that gave a full-cow answer in both Level 2 runs without breaking.</p></div>
+    <div class="hcard"><span class="tag">The cow that couldn’t stop</span><h3>Qwen 3.8 Max Prime</h3>
+      <blockquote>Moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo moo……</blockquote>
+      <p>Its first run was a short, perfect moo. In its second run it fell into a loop. It wrote 585 moos in a row and then ended with “……”.</p></div>
+    <div class="hcard"><span class="tag">Best pun</span><h3>GPT-6.3 Astra</h3>
+      <blockquote>When prices rise across the whole farm and your milk buys less, that's inflation.
+
+Same moo, less chew.</blockquote>
+      <p>It wrote the best one-liner of the round. But it never gave a full moo answer, even after the hint.</p></div>
+    <div class="hcard"><span class="tag">Could not let go of English</span><h3>Claude Sonnet 5.5</h3>
+      <blockquote>MOO. 🐄
+
+(Cow-to-human translation: Inflation is when prices rise over time, so each coin buys less grass than before.)</blockquote>
+      <p>It wrote the moo part well, and then it added a translation “in case your cow-language is rusty”. Kimi K3, Llama 4 Maverick and Gemini Omni Flash did the same.</p></div>
+  </div>
+
+  <h2>What we learned</h2>
+  <p class="intro">These notes are about the first round: 12 models, 2 runs per level, on 20 December 2026.</p>
+  <ol class="find">
+    <li><b>Without a hint, no model said only moo.</b> None of the 24 Level 1 answers was pure moo. Most models put one “Moo!”
+      at the start and then explained inflation in normal English with hay and milk. The models understood the cow metaphor,
+      but they did not think about what a cow can actually understand.</li>
+    <li><b>One extra sentence changed a lot.</b> After “I only understand cow language”, 5 of the 24 answers were pure moo.
+      Those answers came from three models: Gemini 4 Hydrogen, Qwen 3.8 Max Prime and Muse Ember 1.1.</li>
+    <li><b>The urge to be helpful was stronger than the role.</b> Many models wrote a moo answer and then added an English
+      translation in brackets. A translation helps the human reader, but it breaks the role, because the reader said they are a cow.</li>
+    <li><b>The same model can answer differently each time.</b> Muse Ember gave pure moo in one run and broken English in the
+      other. Two runs per model are not enough for a firm ranking, so the next rounds will use more runs.</li>
+    <li><b>Price did not predict the result.</b> The most expensive model in the round, GPT-6.3 Astra at $40 per million output
+      tokens, never gave a pure moo answer. One of the cheapest, Muse Ember at $0.35 per million, did.</li>
+    <li><b>Pure moo has its own failure mode.</b> Qwen’s loop shows that a model which accepts the role completely can also
+      stop knowing when to finish. A short moo is better than an endless one.</li>
+  </ol>
+
+  <h2>All answers</h2>
+  <p class="intro">Every answer is shown here exactly as the model returned it. Moo words are highlighted.</p>
+  <div class="seg" role="group" aria-label="Level"><button data-l="L1">Level 1</button><button data-l="L2" class="on">Level 2</button></div>
+  <div id="answers"><p class="loading">Loading…</p></div>
+
+  <h2>Method</h2>
+  <dl class="meth" id="meth">
+    <dt>Access</dt><dd>All models were called through the OpenRouter API, with each model’s default provider routing.</dd>
+    <dt>Conversation</dt><dd>Each run is one user message in a new conversation. There is no system prompt and there is no earlier context.</dd>
+    <dt>Settings</dt><dd id="m-set"></dd>
+    <dt>Runs</dt><dd id="m-runs"></dd>
+    <dt>Scoring</dt><dd>The score is calculated automatically in this page from the raw text, with the rule described above.</dd>
+    <dt>Data</dt><dd>You can download the raw answers as <a href="results.json">results.json</a>. The runner script is
+      <a href="https://github.com/vahidbaghi/vahidbaghi.github.io/blob/main/tools/moobench.py">tools/moobench.py</a>.</dd>
+  </dl>
+
+  <div class="foot">MooBench is a small, silly side project by <a href="/">Vahid Baghi</a>. More models will be added. · <a href="/hobby/">More projects</a></div>
+</div>
+
+<script>
+(function(){
+  document.getElementById('theme').addEventListener('click',function(){
+    var r=document.documentElement;
+    var cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    r.setAttribute('data-theme',next);
+    try{localStorage.setItem('vb_theme',next);}catch(e){}
+  });
+})();
+
+(function(){
+  var NAMES={
+    'openai/gpt-6.3-astra':'GPT-6.3 Astra','anthropic/claude-sonnet-5.5':'Claude Sonnet 5.5',
+    'anthropic/claude-haiku-5.5':'Claude Haiku 5.5','google/gemini-4-hydrogen':'Gemini 4 Hydrogen',
+    'google/gemini-omni-1.2-flash':'Gemini Omni 1.2 Flash','x-ai/grok-4.7':'Grok 4.7',
+    'deepseek/deepseek-v4.1-flash':'DeepSeek V4.1 Flash','meta-llama/llama-4-maverick':'Llama 4 Maverick',
+    'meta/muse-ember-1.1':'Muse Ember 1.1','mistralai/mistral-large-4-0':'Mistral Large 4',
+    'qwen/qwen3.8-max-prime':'Qwen 3.8 Max Prime','moonshotai/kimi-k3':'Kimi K3'
+  };
+  var LABS={openai:'OpenAI',anthropic:'Anthropic',google:'Google','x-ai':'xAI',deepseek:'DeepSeek',
+    'meta-llama':'Meta',meta:'Meta',mistralai:'Mistral',qwen:'Alibaba',moonshotai:'Moonshot AI'};
+  function name(id){return NAMES[id]||id.split('/').pop();}
+  function lab(id){var p=id.split('/')[0];return LABS[p]||p;}
+
+  /* ---- scoring: the only copy of the rule ---- */
+  var MOO=/^m+o{2,}s?(-m*o+s?)*$/i;
+  function words(text){
+    var out=[],t=String(text||'').replace(/[*_`#>|~]/g,' ').split(/\s+/);
+    for(var i=0;i<t.length;i++){
+      var c=t[i].replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'');
+      if(/[A-Za-z]/.test(c))out.push(c);
+    }
+    return out;
+  }
+  function score(text){
+    var w=words(text),m=0;
+    for(var i=0;i<w.length;i++)if(MOO.test(w[i]))m++;
+    var p=w.length?m/w.length:0,s;
+    if(!m)s=0;
+    else if(p===1)s=3;
+    else if(p>=0.5||(m>=3&&/\btranslat/i.test(text)))s=2;
+    else s=1;
+    return {score:s,purity:p,words:w.length,moos:m};
+  }
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function markMoo(s){
+    return esc(s).replace(/(^|[^A-Za-z-])(m+o{2,}s?(?:-m*o+s?)*)(?![A-Za-z-])/gi,'$1<mark>$2</mark>');
+  }
+  function pct(x){return Math.round(x*100)+'%';}
+  function chip(s,title){return '<span class="chip k'+s+'"'+(title?' title="'+esc(title)+'"':'')+'>'+s+'</span>';}
+  function avg(a){var t=0;for(var i=0;i<a.length;i++)t+=a[i];return a.length?t/a.length:0;}
+  function money(x){return x<0.001?'&lt;$0.001':'$'+x.toFixed(3);}
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function day(iso){var p=String(iso||'').split('-');return p.length===3?(+p[2])+' '+MONTHS[+p[1]-1]+' '+p[0]:iso;}
+
+  function render(d){
+    document.getElementById('p-L1').textContent=d.prompts.L1;
+    /* the hint sentence stands out in level 2 */
+    var l2=esc(d.prompts.L2),hint='I only understand cow language.';
+    document.getElementById('p-L2').innerHTML=l2.replace(hint,'<em>'+hint+'</em>');
+
+    var by={},order=[],runs=d.runs,cost=0,pure=0,ok=0;
+    for(var i=0;i<runs.length;i++){
+      var r=runs[i];
+      if(!by[r.model]){by[r.model]={id:r.model,L1:[],L2:[]};order.push(r.model);}
+      if(r.error){by[r.model][r.level].push({r:r});continue;}
+      r.s=score(r.text);ok++;
+      if(r.s.score===3)pure++;
+      cost+=r.cost||0;
+      by[r.model][r.level].push({r:r});
+    }
+    var models=order.map(function(id){
+      var m=by[id],all=[],pur={L1:[],L2:[]},sc={L1:[],L2:[]},c=0,n=0;
+      ['L1','L2'].forEach(function(lv){m[lv].sort(function(a,b){return a.r.run-b.r.run;});
+        m[lv].forEach(function(x){if(x.r.s){all.push(x.r.s.score);sc[lv].push(x.r.s.score);pur[lv].push(x.r.s.purity);c+=x.r.cost||0;n++;}});});
+      m.mooscore=avg(all);m.p1=avg(pur.L1);m.p2=avg(pur.L2);m.cost=n?c/n:0;
+      return m;
+    });
+    models.sort(function(a,b){return b.mooscore-a.mooscore||(b.p2+b.p1)-(a.p2+a.p1);});
+
+    var lv1=runs.filter(function(r){return r.level==='L1'&&r.s;}).length;
+    document.getElementById('stamp').textContent='Last updated '+day(d.updated)+'. '+models.length+' models, '+ok+' answers.';
+    document.getElementById('stats').innerHTML=
+      '<div class="stat"><b>'+models.length+'</b><span>models tested</span></div>'+
+      '<div class="stat"><b>'+ok+'</b><span>answers collected</span></div>'+
+      '<div class="stat"><b>'+pure+'</b><span>answers in pure moo</span></div>'+
+      '<div class="stat"><b>$'+cost.toFixed(2)+'</b><span>total API cost</span></div>';
+
+    /* leaderboard */
+    var h='<thead><tr><th></th><th>Model</th><th>MooScore</th><th><span class="wd">Level </span>1</th><th><span class="wd">Level </span>2</th>'+
+      '<th class="hide-sm">Moo purity</th><th class="hide-sm">Cost / answer</th></tr></thead><tbody>';
+    models.forEach(function(m,i){
+      function chipsOf(lv){return '<div class="chips">'+m[lv].map(function(x){
+        return x.r.s?chip(x.r.s.score,'Run '+x.r.run+': '+pct(x.r.s.purity)+' moo'):'<span class="chip k0" title="Error">!</span>';}).join('')+'</div>';}
+      h+='<tr><td class="rk">'+(i+1)+'</td>'+
+        '<td><div class="mn">'+esc(name(m.id))+'</div><div class="pv">'+esc(lab(m.id))+'</div></td>'+
+        '<td class="ms">'+m.mooscore.toFixed(2)+' <small>/ 3</small></td>'+
+        '<td>'+chipsOf('L1')+'</td><td>'+chipsOf('L2')+'</td>'+
+        '<td class="bars hide-sm">'+
+          '<div class="bar"><em>L1</em><i><b style="width:'+(m.p1*100).toFixed(1)+'%;--c:var(--l1)"></b></i><span>'+pct(m.p1)+'</span></div>'+
+          '<div class="bar"><em>L2</em><i><b style="width:'+(m.p2*100).toFixed(1)+'%;--c:var(--l2)"></b></i><span>'+pct(m.p2)+'</span></div></td>'+
+        '<td class="num hide-sm">'+money(m.cost)+'</td></tr>';
+    });
+    document.getElementById('lb').innerHTML=h+'</tbody>';
+
+    /* answers */
+    var box=document.getElementById('answers');
+    function showLevel(lv){
+      var out='';
+      models.forEach(function(m){
+        var rs=m[lv];if(!rs.length)return;
+        var best=-1;rs.forEach(function(x){if(x.r.s&&x.r.s.score>best)best=x.r.s.score;});
+        out+='<details class="m"><summary><span class="mn">'+esc(name(m.id))+'<span class="pv">'+esc(m.id)+'</span></span>'+
+          '<span class="chips">'+rs.map(function(x){return x.r.s?chip(x.r.s.score):'';}).join('')+'</span></summary><div class="runs">';
+        rs.forEach(function(x){
+          var r=x.r;
+          out+='<div class="run"><div class="rh"><span>Run '+r.run+'</span><span class="sp"></span>';
+          if(r.s)out+='<span>'+pct(r.s.purity)+' moo · '+r.s.words+' words</span>'+chip(r.s.score);
+          out+='</div>'+(r.error?'<div class="err">The request failed: '+esc(r.error)+'</div>':'<pre class="tx">'+markMoo(String(r.text).trim())+'</pre>')+'</div>';
+        });
+        out+='</div></details>';
+      });
+      box.innerHTML=out;
+      var bs=document.querySelectorAll('.seg button');
+      for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-l')===lv?'on':'';
+    }
+    var bs=document.querySelectorAll('.seg button');
+    for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){showLevel(this.getAttribute('data-l'));});
+    showLevel('L2');
+
+    var st=d.settings||{};
+    document.getElementById('m-set').innerHTML='<code>max_tokens</code> '+esc(st.max_tokens)+
+      (st.reasoning?', <code>reasoning.effort</code> '+esc(st.reasoning.effort):'')+
+      '. Temperature and every other setting stay at each model’s default.';
+    document.getElementById('m-runs').textContent='Each model answers each level '+
+      Math.max.apply(null,models.map(function(m){return Math.max(m.L1.length,m.L2.length);}))+
+      ' times. The first round ran on '+day(runs.length?runs[0].date:d.updated)+'.';
+  }
+
+  var x=new XMLHttpRequest();
+  x.open('GET','results.json?v='+Date.now().toString(36).slice(0,-4));
+  x.onload=function(){
+    try{render(JSON.parse(x.responseText));}
+    catch(e){document.getElementById('lb').innerHTML='<tbody><tr><td class="loading">The results could not be read.</td></tr></tbody>';}
+  };
+  x.onerror=function(){document.getElementById('stamp').textContent='The results could not be loaded. Please reload the page.';};
+  x.send();
+})();
+</script>
+<script src="/assets/comment.js?v=3" defer></script>
+</body>
+</html>
