@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-24 00:46 UTC",
+ "updated": "2026-12-24 02:31 UTC",
  "categories": [
   {
    "key": "fridge",
    "title": "یخچال و فریزر",
    "group": 1,
-   "count": 381,
+   "count": 390,
    "listed": 1000,
-   "checked": 917,
-   "updated": "2026-12-24 00:43 UTC"
+   "checked": 949,
+   "updated": "2026-12-24 02:31 UTC"
   },
   {
    "key": "washer",
@@ -50,10 +50,10 @@
    "key": "water-heater",
    "title": "آبگرمکن",
    "group": 1,
-   "count": 112,
+   "count": 115,
    "listed": 600,
-   "checked": 577,
-   "updated": "2026-12-24 00:43 UTC"
+   "checked": 600,
+   "updated": "2026-12-24 02:31 UTC"
   },
   {
    "key": "radiator",
@@ -133,26 +133,26 @@
    "group": 2,
    "count": 73,
    "listed": 300,
-   "checked": 294,
-   "updated": "2026-12-24 00:44 UTC"
+   "checked": 300,
+   "updated": "2026-12-24 02:28 UTC"
   },
   {
    "key": "aquarium",
    "title": "آکواریوم",
    "group": 2,
-   "count": 64,
+   "count": 69,
    "listed": 300,
-   "checked": 291,
-   "updated": "2026-12-24 00:44 UTC"
+   "checked": 300,
+   "updated": "2026-12-24 02:28 UTC"
   },
   {
    "key": "microwave",
    "title": "مایکروویو",
    "group": 3,
-   "count": 116,
+   "count": 117,
    "listed": 300,
-   "checked": 295,
-   "updated": "2026-12-24 00:43 UTC"
+   "checked": 300,
+   "updated": "2026-12-24 02:28 UTC"
   },
   {
    "key": "monitor",
@@ -167,10 +167,10 @@
    "key": "printer",
    "title": "پرینتر",
    "group": 3,
-   "count": 258,
+   "count": 266,
    "listed": 600,
-   "checked": 535,
-   "updated": "2026-12-24 00:43 UTC"
+   "checked": 571,
+   "updated": "2026-12-24 02:31 UTC"
   },
   {
    "key": "pc-case",
@@ -196,8 +196,8 @@
    "group": 3,
    "count": 47,
    "listed": 300,
-   "checked": 280,
-   "updated": "2026-12-24 00:46 UTC"
+   "checked": 300,
+   "updated": "2026-12-24 02:29 UTC"
   },
   {
    "key": "safe",
