@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 00:43 UTC",
+ "updated": "2026-12-26 02:31 UTC",
  "categories": [
   {
    "key": "fridge",
@@ -8,7 +8,7 @@
    "count": 406,
    "listed": 1000,
    "checked": 1000,
-   "updated": "2026-12-26 00:43 UTC"
+   "updated": "2026-12-26 02:27 UTC"
   },
   {
    "key": "washer",
@@ -53,7 +53,7 @@
    "count": 115,
    "listed": 600,
    "checked": 600,
-   "updated": "2026-12-26 00:43 UTC"
+   "updated": "2026-12-26 02:28 UTC"
   },
   {
    "key": "radiator",
@@ -71,7 +71,7 @@
    "count": 63,
    "listed": 300,
    "checked": 300,
-   "updated": "2026-12-26 00:43 UTC"
+   "updated": "2026-12-26 02:31 UTC"
   },
   {
    "key": "drawer",
